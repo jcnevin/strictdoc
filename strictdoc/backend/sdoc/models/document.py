@@ -224,6 +224,8 @@ class SDocDocument(SDocDocumentIF):
 
     @property
     def reserved_uid(self) -> Optional[str]:
+        if self.config.get_relation_field() == "MID":
+            return self.reserved_mid.get_string_value()
         return self.config.uid
 
     def assign_meta(self, meta: DocumentMeta) -> None:

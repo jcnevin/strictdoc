@@ -468,6 +468,12 @@ class TraceabilityIndexBuilder:
                     lhs_node=document.uid,
                     rhs_node=document,
                 )
+            if document.config.get_relation_field() == "MID":
+                graph_database.create_link(
+                    link_type=GraphLinkType.UID_TO_NODE,
+                    lhs_node=document.reserved_mid.get_string_value(),
+                    rhs_node=document,
+                )
 
             document_tags: Dict[str, int] = {}
             graph_database.create_link(
